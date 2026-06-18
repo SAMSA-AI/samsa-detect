@@ -1,1 +1,1 @@
-"""Public detection endpoints for daku-detect."""
+"""Public detection endpoints for samsa-detect."""

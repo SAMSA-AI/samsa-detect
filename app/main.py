@@ -1,4 +1,4 @@
-"""Local development entrypoint for daku-detect.
+"""Local development entrypoint for samsa-detect.
 
 Run with: python -m app.main
 

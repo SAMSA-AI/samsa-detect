@@ -26,7 +26,7 @@ from app.result.pdf_signer import LocalKeyCmsSigner, sign_pdf
 
 from ._c2pa_signing import dev_pdf_signer_material, signing_prereqs_available
 
-_SKIP = os.environ.get("DAKU_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
+_SKIP = os.environ.get("SAMSA_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
 
 # Probes that must NEVER appear in the PDF (IP, UA, filename, upload-bytes marker).
 _PII_PROBES = (

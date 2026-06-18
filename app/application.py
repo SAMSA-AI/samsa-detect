@@ -1,4 +1,4 @@
-"""FastAPI application factory for daku-detect.
+"""FastAPI application factory for samsa-detect.
 
 Deliberately minimal and isolated from daku-main's app package: no database, no
 Celery, no auth middleware, and crucially NO request-logging middleware (the
@@ -27,7 +27,7 @@ logger = structlog.stdlib.get_logger(__name__)
 
 
 def get_app() -> FastAPI:
-    """Construct and return the daku-detect FastAPI application."""
+    """Construct and return the samsa-detect FastAPI application."""
     setup_logging()
     init_sentry()
 
@@ -88,5 +88,5 @@ def get_app() -> FastAPI:
 
     setup_instrumentation(app)
 
-    logger.info("daku_detect.started", environment=settings.ENVIRONMENT, version=__version__)
+    logger.info("samsa_detect.started", environment=settings.ENVIRONMENT, version=__version__)
     return app

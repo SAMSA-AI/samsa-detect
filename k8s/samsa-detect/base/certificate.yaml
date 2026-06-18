@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: samsa-detect-tls
+spec:
+  # secretName and dnsNames are placeholders patched per overlay to the single
+  # environment host (detect.samsa.ai / preview-detect.samsa.ai). The Ingress TLS
+  # block references the same secretName.
+  secretName: samsa-detect-tls
+  dnsNames:
+    - detect.samsa.ai
+  issuerRef:
+    # Existing cluster-scoped issuer (k8s/letsencrypt-prod.yaml), referenced by
+    # name. Not redefined here.
+    name: letsencrypt-prod
+    kind: ClusterIssuer

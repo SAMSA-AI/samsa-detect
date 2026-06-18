@@ -1,6 +1,6 @@
-"""Self-contained C2PA signing helpers for daku-detect tests.
+"""Self-contained C2PA signing helpers for samsa-detect tests.
 
-daku-detect cannot import daku-main's signing code (the isolation rule), so this
+samsa-detect cannot import daku-main's signing code (the isolation rule), so this
 mirrors the dev-CA + external-signer pattern from daku-main's
 ``tests/integration/compliance/test_self_signing_e2e.py`` in a self-contained form:
 generate the committed dev CA (``scripts/dev-ca/generate_dev_ca.sh``), build a Samsa
@@ -27,9 +27,9 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key
 from PIL import Image
 
 # Locate scripts/dev-ca/generate_dev_ca.sh in BOTH layouts:
-#   - monorepo:        daku-detect/tests/<this> -> up 3 = repo root (daku/), so
+#   - monorepo:        samsa-detect/tests/<this> -> up 3 = repo root (daku/), so
 #                      daku/scripts/dev-ca/generate_dev_ca.sh.
-#   - published repo:  daku-detect/ is the public-repo root, so this file is at
+#   - published repo:  samsa-detect/ is the public-repo root, so this file is at
 #                      <root>/tests/<this> -> up 2 = <root>, so <root>/scripts/dev-ca/...
 #                      (the publish hook ships scripts/dev-ca/ for exactly this reason).
 # Pick the first candidate that exists; fall back to the monorepo path for messaging.

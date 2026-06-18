@@ -1,0 +1,8 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: samsa-detect-tls
+spec:
+  secretName: preview-detect-tls
+  dnsNames:
+    - preview-detect.samsa.ai

@@ -1,5 +1,5 @@
 [project]
-name = "daku-detect"
+name = "samsa-detect"
 version = "0.1.0"
 description = "Samsa public AI-content detection API (EU AI Act Article 50, Code Measure 2.1)"
 requires-python = ">=3.12,<3.13"
@@ -55,9 +55,9 @@ package = false
 testpaths = ["tests"]
 addopts = "-v"
 pythonpath = ["."]
-# This file makes daku-detect/ pytest's rootdir, so test/config discovery does not
+# This file makes samsa-detect/ pytest's rootdir, so test/config discovery does not
 # walk up into daku-main's root conftest (whose sibling `app` package would collide
-# with daku-detect's `app`). Always run the suite from this directory. To be fully
+# with samsa-detect's `app`). Always run the suite from this directory. To be fully
 # explicit you may also pass `--confcutdir=.` on the command line.
 
 [tool.ruff]

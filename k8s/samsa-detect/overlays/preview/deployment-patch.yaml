@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: samsa-detect
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: preview-samsa-detect
+  template:
+    metadata:
+      labels:
+        app: preview-samsa-detect
+    spec:
+      containers:
+        - name: samsa-detect
+          envFrom:
+            - configMapRef:
+                name: samsa-detect-config
+            - secretRef:
+                name: preview-samsa-detect-secrets
+                optional: true
+          env:
+            - name: ENVIRONMENT
+              value: "preview"

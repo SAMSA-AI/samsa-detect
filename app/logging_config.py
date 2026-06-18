@@ -1,4 +1,4 @@
-"""structlog configuration for daku-detect.
+"""structlog configuration for samsa-detect.
 
 Hard no-PII rule (Code Measure 2.1): this service must never log client IP,
 User-Agent, or request bodies. We therefore:

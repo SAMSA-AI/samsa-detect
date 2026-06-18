@@ -1,7 +1,7 @@
 """Minimal sync Supabase client for the no-PII detection-request audit insert.
 
 Mirrors daku-main's app/services/supabase.get_supabase_client() shape (a cached
-``create_client(URL, SERVICE_ROLE_KEY)``) without importing daku-main (the daku-detect
+``create_client(URL, SERVICE_ROLE_KEY)``) without importing daku-main (the samsa-detect
 isolation rule). The service-role key is required because the
 ``compliance_detection_requests`` table has RLS with a "service role bypass" policy
 (migration 20260509000001_compliance_phase1.sql); an anon/authenticated client would be

@@ -1,4 +1,4 @@
-"""Sentry initialisation for daku-detect.
+"""Sentry initialisation for samsa-detect.
 
 This is deliberately SEPARATE from daku-main's app/core/sentry.py. daku-main runs
 with send_default_pii=True; the public detection service must NOT capture PII
@@ -13,10 +13,10 @@ hard no-PII posture:
     PII-bearing span attributes (client.address, http.query, url.full, and any
     http.request.header.* / http.response.header.*).
 
-Every event and transaction is tagged with service.name=daku-detect (SAM-163 / E5.5)
+Every event and transaction is tagged with service.name=samsa-detect (SAM-163 / E5.5)
 so Grafana/Tempo/Sentry can isolate detection traffic; the tag is injected in the
 before_send hooks (so it survives across scopes) and also set on the default scope
-after init. The DSN is read from the service-specific DAKU_DETECT_SENTRY_DSN env var
+after init. The DSN is read from the service-specific SAMSA_DETECT_SENTRY_DSN env var
 (falling back to the legacy SENTRY_DSN alias); traces_sample_rate is read from
 settings (default 0.1). When no DSN is set (the default in the scaffold), init_sentry
 is a no-op.

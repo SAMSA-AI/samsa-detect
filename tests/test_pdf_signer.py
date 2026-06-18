@@ -6,9 +6,9 @@ CA root via ``openssl cms -verify`` -- and a tampered byte or a wrong CA root is
 guards the ``PKCS7Options.Binary`` requirement (without it the detached signature over binary PDF
 bytes fails to verify) and the unconfigured-signer behaviour.
 
-These tests do NOT skip in CI: the new daku-detect CI workflow guarantees openssl + the dev-CA
+These tests do NOT skip in CI: the new samsa-detect CI workflow guarantees openssl + the dev-CA
 script are present, and AC#4 requires the signature-verify proof to actually run. A local-only
-escape hatch (env ``DAKU_DETECT_SKIP_SIGNING_TESTS=1``, never set in CI) allows skipping on a dev
+escape hatch (env ``SAMSA_DETECT_SKIP_SIGNING_TESTS=1``, never set in CI) allows skipping on a dev
 box that lacks openssl; CI never sets it, so the proof is mandatory there.
 """
 
@@ -35,7 +35,7 @@ from ._c2pa_signing import dev_pdf_signer_material, signing_prereqs_available
 
 # Mandatory in CI (AC#4): the signature-verify proof must run. Only a local box that opts OUT via
 # the env var (never set in CI) may skip; an absent dev-CA/openssl in CI hard-fails the job.
-_SKIP = os.environ.get("DAKU_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
+_SKIP = os.environ.get("SAMSA_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
 pytestmark = pytest.mark.skipif(
     _SKIP, reason="result-PDF signing prereqs (openssl / dev-CA script) not available locally"
 )
@@ -46,9 +46,9 @@ def _fake_pem(kind: str, body: str) -> str:
 
     Built from a ``kind`` argument rather than a literal so the test SOURCE never contains a
     contiguous ``-----BEGIN ... PRIVATE KEY-----`` block -- otherwise the public-publish
-    secret-scan (scripts/publish_daku_detect.sh) would flag this fake fixture as a leaked key and
-    abort the SAM-164 publish. The returned STRING is byte-identical to the inline literal, so the
-    reject-malformed-material assertions below exercise exactly the same path.
+    secret-scan would flag this fake fixture as a leaked key and abort the publish. The returned
+    STRING is byte-identical to the inline literal, so the reject-malformed-material assertions
+    below exercise exactly the same path.
     """
     return f"-----BEGIN {kind}-----\n{body}\n-----END {kind}-----"
 

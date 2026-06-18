@@ -36,7 +36,7 @@ _VALID = "Valid"
 _GOOD_STATES = frozenset({_TRUSTED, _VALID})
 
 # Known Samsa watermark / soft-binding vendor ids (mirrored from daku-main's
-# app/services/compliance/watermarking constants; daku-detect cannot import them).
+# app/services/compliance/watermarking constants; samsa-detect cannot import them).
 _SAMSA_VENDOR_IDS = frozenset(
     {
         "samsa-trustmark-v1",

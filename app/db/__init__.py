@@ -1,1 +1,1 @@
-"""Minimal data-access layer for daku-detect (no-PII detection-request audit only)."""
+"""Minimal data-access layer for samsa-detect (no-PII detection-request audit only)."""

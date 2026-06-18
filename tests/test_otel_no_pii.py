@@ -98,7 +98,7 @@ def test_redact_pii_attributes_handles_none() -> None:
 def test_redacting_exporter_strips_pii_before_export() -> None:
     """A span carrying PII attributes reaches the collector fully redacted."""
     in_memory = InMemorySpanExporter()
-    provider = TracerProvider(resource=Resource.create({"service.name": "daku-detect"}))
+    provider = TracerProvider(resource=Resource.create({"service.name": "samsa-detect"}))
     provider.add_span_processor(SimpleSpanProcessor(_RedactingSpanExporter(in_memory)))
     tracer = provider.get_tracer("test")
 
@@ -123,7 +123,7 @@ def test_instrumented_request_exports_no_pii() -> None:
     from fastapi.testclient import TestClient
 
     in_memory = InMemorySpanExporter()
-    provider = TracerProvider(resource=Resource.create({"service.name": "daku-detect"}))
+    provider = TracerProvider(resource=Resource.create({"service.name": "samsa-detect"}))
     provider.add_span_processor(SimpleSpanProcessor(_RedactingSpanExporter(in_memory)))
 
     app = FastAPI()

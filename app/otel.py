@@ -1,13 +1,13 @@
-"""OpenTelemetry instrumentation for daku-detect.
+"""OpenTelemetry instrumentation for samsa-detect.
 
 Mirrors daku-main's setup_app_instrumentation (app/api/application.py) but tags
-spans with service.name=daku-detect so Grafana/Tempo can isolate detection
+spans with service.name=samsa-detect so Grafana/Tempo can isolate detection
 traffic (ARCHITECTURE.md section 8.1).
 
 Instrumentation is enabled ONLY when an OTLP endpoint is configured AND the
 environment is not "local". The k8s overlays intentionally ship the endpoint
-unset until ops wires a reachable collector (see k8s/daku-detect/README.md), so
-in the default scaffold deployment this is a clean no-op.
+unset until ops wires a reachable collector (see the overlays' configmap comments),
+so in the default scaffold deployment this is a clean no-op.
 
 No-PII guarantee (Code Measure 2.1, ARCHITECTURE.md section 8.1 / 8.5)
 ---------------------------------------------------------------------

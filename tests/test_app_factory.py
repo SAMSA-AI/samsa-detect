@@ -1,4 +1,4 @@
-"""Tests for the daku-detect application factory and Sentry no-op behaviour."""
+"""Tests for the samsa-detect application factory and Sentry no-op behaviour."""
 
 from fastapi import FastAPI
 
@@ -28,13 +28,13 @@ def test_interactive_docs_disabled() -> None:
 def test_init_sentry_is_noop_without_dsn(monkeypatch) -> None:
     """init_sentry() returns False and does not raise when no DSN is configured.
 
-    Both the canonical DAKU_DETECT_SENTRY_DSN and the legacy SENTRY_DSN alias must be
+    Both the canonical SAMSA_DETECT_SENTRY_DSN and the legacy SENTRY_DSN alias must be
     unset for the no-op path.
     """
     from app import settings as settings_module
 
     monkeypatch.setattr(settings_module, "_settings", None)
-    monkeypatch.delenv("DAKU_DETECT_SENTRY_DSN", raising=False)
+    monkeypatch.delenv("SAMSA_DETECT_SENTRY_DSN", raising=False)
     monkeypatch.delenv("SENTRY_DSN", raising=False)
 
     assert init_sentry() is False

@@ -28,7 +28,7 @@ from app.result.pdf_signer import extract_signature_byterange
 
 from ._c2pa_signing import dev_pdf_signer_material, signing_prereqs_available
 
-_SKIP = os.environ.get("DAKU_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
+_SKIP = os.environ.get("SAMSA_DETECT_SKIP_SIGNING_TESTS") == "1" or not signing_prereqs_available()
 pytestmark = pytest.mark.skipif(
     _SKIP, reason="result-PDF signing prereqs (openssl / dev-CA script) not available locally"
 )

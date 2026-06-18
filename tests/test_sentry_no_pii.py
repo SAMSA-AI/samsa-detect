@@ -120,7 +120,7 @@ def test_init_sets_no_pii_options(monkeypatch) -> None:
 
     monkeypatch.setattr(settings_module, "_settings", None)
     monkeypatch.delenv("SENTRY_DSN", raising=False)
-    monkeypatch.setenv("DAKU_DETECT_SENTRY_DSN", "https://examplePublicKey@o0.ingest.sentry.io/0")
+    monkeypatch.setenv("SAMSA_DETECT_SENTRY_DSN", "https://examplePublicKey@o0.ingest.sentry.io/0")
 
     assert init_sentry() is True
     assert captured["send_default_pii"] is False
@@ -145,7 +145,7 @@ def test_init_reads_traces_sample_rate_from_config(monkeypatch) -> None:
 
     monkeypatch.setattr(settings_module, "_settings", None)
     monkeypatch.delenv("SENTRY_DSN", raising=False)
-    monkeypatch.setenv("DAKU_DETECT_SENTRY_DSN", "https://examplePublicKey@o0.ingest.sentry.io/0")
+    monkeypatch.setenv("SAMSA_DETECT_SENTRY_DSN", "https://examplePublicKey@o0.ingest.sentry.io/0")
     monkeypatch.setenv("SENTRY_TRACES_SAMPLE_RATE", "0.25")
 
     assert init_sentry() is True
@@ -153,27 +153,27 @@ def test_init_reads_traces_sample_rate_from_config(monkeypatch) -> None:
 
 
 def test_before_send_tags_service_name() -> None:
-    """Every error/message event is tagged service.name=daku-detect."""
+    """Every error/message event is tagged service.name=samsa-detect."""
     tagged = _before_send(_event_with_pii(), {})
-    assert tagged["tags"]["service.name"] == "daku-detect"
+    assert tagged["tags"]["service.name"] == "samsa-detect"
 
 
 def test_before_send_transaction_tags_service_name() -> None:
-    """Every transaction event is tagged service.name=daku-detect."""
+    """Every transaction event is tagged service.name=samsa-detect."""
     tagged = _before_send_transaction({"type": "transaction"}, {})
-    assert tagged["tags"]["service.name"] == "daku-detect"
+    assert tagged["tags"]["service.name"] == "samsa-detect"
 
 
 # --- DSN env-var resolution (AC1: own, service-specific Sentry DSN) ----------
 
 
 def test_dsn_canonical_env_var(monkeypatch) -> None:
-    """DAKU_DETECT_SENTRY_DSN is the canonical Sentry DSN env var."""
+    """SAMSA_DETECT_SENTRY_DSN is the canonical Sentry DSN env var."""
     from app import settings as settings_module
 
     monkeypatch.setattr(settings_module, "_settings", None)
     monkeypatch.delenv("SENTRY_DSN", raising=False)
-    monkeypatch.setenv("DAKU_DETECT_SENTRY_DSN", "https://canonical@o0.ingest.sentry.io/1")
+    monkeypatch.setenv("SAMSA_DETECT_SENTRY_DSN", "https://canonical@o0.ingest.sentry.io/1")
 
     assert settings_module.get_settings().sentry_dsn == "https://canonical@o0.ingest.sentry.io/1"
 
@@ -183,19 +183,19 @@ def test_dsn_legacy_alias_is_fallback(monkeypatch) -> None:
     from app import settings as settings_module
 
     monkeypatch.setattr(settings_module, "_settings", None)
-    monkeypatch.delenv("DAKU_DETECT_SENTRY_DSN", raising=False)
+    monkeypatch.delenv("SAMSA_DETECT_SENTRY_DSN", raising=False)
     monkeypatch.setenv("SENTRY_DSN", "https://legacy@o0.ingest.sentry.io/2")
 
     assert settings_module.get_settings().sentry_dsn == "https://legacy@o0.ingest.sentry.io/2"
 
 
 def test_dsn_canonical_takes_precedence_over_alias(monkeypatch) -> None:
-    """When both are set, the canonical DAKU_DETECT_SENTRY_DSN wins."""
+    """When both are set, the canonical SAMSA_DETECT_SENTRY_DSN wins."""
     from app import settings as settings_module
 
     monkeypatch.setattr(settings_module, "_settings", None)
     monkeypatch.setenv("SENTRY_DSN", "https://legacy@o0.ingest.sentry.io/2")
-    monkeypatch.setenv("DAKU_DETECT_SENTRY_DSN", "https://canonical@o0.ingest.sentry.io/1")
+    monkeypatch.setenv("SAMSA_DETECT_SENTRY_DSN", "https://canonical@o0.ingest.sentry.io/1")
 
     assert settings_module.get_settings().sentry_dsn == "https://canonical@o0.ingest.sentry.io/1"
 
@@ -262,7 +262,7 @@ def test_captured_event_has_no_pii_and_service_tag(monkeypatch) -> None:
         # events land in the module-level _CAPTURED_EVENTS list.
         transport=_CapturingTransport,
     )
-    sentry_sdk.set_tag("service.name", "daku-detect")
+    sentry_sdk.set_tag("service.name", "samsa-detect")
 
     try:
         assert sentry_sdk.get_client().options["send_default_pii"] is False
@@ -294,7 +294,7 @@ def test_captured_event_has_no_pii_and_service_tag(monkeypatch) -> None:
 
         assert _CAPTURED_EVENTS, "expected at least one captured Sentry event"
         for event in _CAPTURED_EVENTS:
-            assert event.get("tags", {}).get("service.name") == "daku-detect"
+            assert event.get("tags", {}).get("service.name") == "samsa-detect"
             blob = _flatten(event)
             for sentinel in (SENTINEL_UA, SENTINEL_IP, SENTINEL_QUERY, SENTINEL_BODY, SENTINEL_COOKIE):
                 assert sentinel not in blob, f"PII {sentinel!r} leaked into event: {blob}"

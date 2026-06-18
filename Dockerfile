@@ -1,5 +1,5 @@
-# daku-detect: public AI-content detection API (Samsa EU AI Act Article 50).
-# Standalone image; does NOT depend on daku-main. Build context is daku-detect/.
+# samsa-detect: public AI-content detection API (Samsa EU AI Act Article 50).
+# Standalone image; does NOT depend on daku-main. Build context is samsa-detect/.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1

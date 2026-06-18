@@ -1,0 +1,41 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: samsa-detect
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    # No cert-manager.io/cluster-issuer annotation here on purpose: TLS is owned by
+    # the explicit Certificate resource (certificate.yaml), which references the
+    # letsencrypt-prod ClusterIssuer. Combining both would create duplicate
+    # ownership of the same TLS secret.
+    #
+    # No-PII (Code Measure 2.1): disable nginx access logging so the proxy does not
+    # record client IPs for the detection endpoint.
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    # No verbatim retention (Code Measure 2.1): disable request buffering at the ingress.
+    # With the NGINX default (proxy_request_buffering on) the controller reads the whole
+    # request before proxying and spills bodies larger than client_body_buffer_size to a
+    # temp file on the ingress controller's disk -- before the app's in-process body-cap
+    # middleware ever sees the bytes. Turning buffering off streams the body straight to
+    # the app, so no upload is retained on the ingress disk. The app still enforces the
+    # 50 MB cap before its own multipart parser (BodySizeLimitMiddleware).
+    nginx.ingress.kubernetes.io/proxy-request-buffering: "off"
+    # Belt-and-braces for the residual case where NGINX buffers the body regardless of
+    # proxy_request_buffering -- notably HTTP/1.1 chunked request bodies, which NGINX
+    # buffers even when proxy_request_buffering is "off". When that buffering happens,
+    # client_body_buffer_size is the in-memory threshold: ingress-nginx documents that a
+    # body larger than the buffer has "the whole body or only its part written to a
+    # temporary file". A SMALL value would therefore SPILL normal uploads to the ingress
+    # disk, breaking no-verbatim-retention. Size the buffer to the full accepted upload
+    # (== proxy-body-size) so any residual buffering stays in memory and never hits disk.
+    nginx.ingress.kubernetes.io/client-body-buffer-size: "50m"
+    # Detection uploads are capped at 50 MB (ARCHITECTURE.md section 4.2 / 4.5).
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+spec:
+  # TLS and rules are defined entirely by the overlay patches (per-environment host
+  # + secret).
+  tls: []
+  rules: []

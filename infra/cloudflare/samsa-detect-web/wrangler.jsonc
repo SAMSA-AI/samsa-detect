@@ -1,0 +1,33 @@
+{
+  // Cloudflare Pages config-as-code for the detection web UI (SAM-162 / E5.4).
+  //
+  // This file documents the Pages project shape; it does NOT deploy. The live steps a
+  // coding session cannot perform (Pages project creation, first deploy, custom-domain /
+  // DNS for detect.samsa.ai, narrowing the SAM-161 Worker route to detect.samsa.ai/v1/*)
+  // are enumerated in README.md "OPS-TODO" and are performed by a human operator.
+  //
+  // Build/serve locally with `npm run generate` (emits .output/public) and
+  // `npx wrangler pages dev .output/public`. The Playwright a11y suite uses that same
+  // wrangler command as its webServer, so the audited artifact is the deployed artifact.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "samsa-detect-web",
+  "compatibility_date": "2024-11-01",
+
+  // The `nuxt generate` static output directory. `wrangler pages deploy` (OPS) and
+  // `wrangler pages dev` both consume this.
+  "pages_build_output_dir": ".output/public",
+
+  // NOTE: no `account_id` is committed on purpose. The operator supplies
+  // CLOUDFLARE_ACCOUNT_ID at deploy time so neither the preview account
+  // (<CLOUDFLARE_ACCOUNT_ID>, writable) nor the production account
+  // (<CLOUDFLARE_ACCOUNT_ID>, READ-ONLY for the pipeline) is pinned in code.
+
+  // NOTE: the detection API base is NOT configurable here. This is a STATIC site
+  // (ssr:false + `nuxi generate`), so Nuxt bakes public runtime config into the client
+  // bundle AT BUILD TIME; a Cloudflare Pages environment variable (a Pages Functions
+  // binding) set after the build does NOT reach the prerendered client. The default is an
+  // empty base => same-origin relative `/v1/public/detect`, which is the production layout
+  // (Pages on detect.samsa.ai/, Worker on detect.samsa.ai/v1/*). To deploy against a
+  // non-same-origin API (e.g. preview), set `NUXT_PUBLIC_DETECT_API_BASE` BEFORE
+  // `nuxi generate` (see README OPS-TODO), not as a Pages var here.
+}

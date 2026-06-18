@@ -84,7 +84,7 @@ def render_result_pdf(fields: ResultPdfFields) -> bytes:
     pdf.set_creation_date(fields.responded_at)
     pdf.set_title("Samsa AI Detection Result")
     pdf.set_author("Samsa AI Detection Service")
-    pdf.set_creator("daku-detect")
+    pdf.set_creator("samsa-detect")
     pdf.set_subject("AI-content provenance detection result")
     pdf.set_compression(False)  # uncompressed streams keep the rendered text greppable for tests
 

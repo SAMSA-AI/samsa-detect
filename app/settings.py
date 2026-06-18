@@ -1,4 +1,4 @@
-"""Settings for the daku-detect service.
+"""Settings for the samsa-detect service.
 
 Env-driven via pydantic-settings, mirroring daku-main's settings approach but
 flattened to a single class for this small, stateless service. The service holds
@@ -27,22 +27,22 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     # Observability
-    SERVICE_NAME: str = "daku-detect"
+    SERVICE_NAME: str = "samsa-detect"
     # Intentionally optional and unset by default. OpenTelemetry instrumentation is
     # only enabled when this is populated AND ENVIRONMENT != "local". The k8s overlays
     # ship it unset (commented placeholder) until ops wires the collector + a
-    # cross-namespace NetworkPolicy allowance. See k8s/daku-detect/README.md.
+    # cross-namespace NetworkPolicy allowance (see the k8s overlays' configmap comments).
     OPENTELEMETRY_ENDPOINT: str | None = None
 
-    # daku-detect's OWN Sentry DSN (SAM-163 / E5.5). Canonical, deliberately
+    # samsa-detect's OWN Sentry DSN (SAM-163 / E5.5). Canonical, deliberately
     # service-specific name so it can never be confused with daku-main's DSN. When
     # unset, Sentry init is a no-op. Provisioned live into the per-namespace secret
     # (OPS-TODO); the init always sets send_default_pii=False (distinct from daku-main).
-    DAKU_DETECT_SENTRY_DSN: str | None = None
+    SAMSA_DETECT_SENTRY_DSN: str | None = None
 
-    # Back-compat alias for DAKU_DETECT_SENTRY_DSN. The SAM-159 scaffold (and its k8s
+    # Back-compat alias for SAMSA_DETECT_SENTRY_DSN. The SAM-159 scaffold (and its k8s
     # README/secret) documented the generic SENTRY_DSN key; it is still accepted as a
-    # FALLBACK so an already-set secret keeps working. DAKU_DETECT_SENTRY_DSN takes
+    # FALLBACK so an already-set secret keeps working. SAMSA_DETECT_SENTRY_DSN takes
     # precedence when both are set. Prefer the canonical name for new deployments.
     SENTRY_DSN: str | None = None
 
@@ -131,13 +131,13 @@ class Settings(BaseSettings):
 
     @property
     def sentry_dsn(self) -> str | None:
-        """Resolved Sentry DSN: the canonical DAKU_DETECT_SENTRY_DSN, else the legacy
+        """Resolved Sentry DSN: the canonical SAMSA_DETECT_SENTRY_DSN, else the legacy
         SENTRY_DSN alias.
 
         The service-specific name wins so a deployment that sets both never silently
         uses the generic key. Returns None when neither is set (Sentry init no-ops).
         """
-        return self.DAKU_DETECT_SENTRY_DSN or self.SENTRY_DSN
+        return self.SAMSA_DETECT_SENTRY_DSN or self.SENTRY_DSN
 
     @property
     def samsa_signer_allowlist(self) -> frozenset[str]:

@@ -1,0 +1,38 @@
+{
+  "name": "@samsa/samsa-detect-web",
+  "version": "1.0.0",
+  "description": "Static Nuxt 3 WCAG 2.1 AA web UI for the public AI-content detection service (detect.samsa.ai), SAM-162 / E5.4. Renders the ARCHITECTURE.md 8.3 detection response; EN+DE; deployed as static assets to Cloudflare Pages.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxi dev",
+    "build": "nuxi build",
+    "generate": "nuxi generate",
+    "preview": "nuxi preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:a11y": "playwright test",
+    "typecheck": "nuxi typecheck",
+    "lint": "nuxi prepare && eslint ."
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^9.0.0",
+    "nuxt": "~3.16.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@nuxt/eslint": "^0.7.0",
+    "@nuxt/test-utils": "^3.15.0",
+    "@playwright/test": "^1.49.1",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vue/test-utils": "^2.4.6",
+    "eslint": "^9.0.0",
+    "happy-dom": "^20.0.0",
+    "typescript": "^5.6.2",
+    "unplugin-auto-import": "^21.0.0",
+    "vitest": "^3.1.0",
+    "vue-tsc": "^2.1.10",
+    "wrangler": "^4.31.0"
+  }
+}

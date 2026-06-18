@@ -1,4 +1,4 @@
-"""Local pytest fixtures for daku-detect.
+"""Local pytest fixtures for samsa-detect.
 
 Deliberately self-contained: it does NOT reuse daku-main's heavy root conftest
 (database, Supabase, RabbitMQ, etc.). The detection service writes at most one no-PII

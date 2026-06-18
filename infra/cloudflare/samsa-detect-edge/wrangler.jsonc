@@ -1,0 +1,70 @@
+{
+  // Cloudflare Worker fronting detect.samsa.ai (SAM-161 / E5.3).
+  // Config-as-code: per-IP + system rate limiting, Turnstile challenge for suspicious
+  // traffic, and a hard no-PII contract (no request-body / IP / User-Agent logging).
+  // Live provisioning (Bot Fight toggle, Turnstile keys, deploy, route binding, DNS,
+  // secrets, the route-scoped IP-header Transform Rule) is enumerated in README.md
+  // "OPS-TODO" and is NOT performed by the coding pipeline.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "samsa-detect-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-09-23",
+
+  // NOTE: no `account_id` is committed on purpose. The operator supplies
+  // CLOUDFLARE_ACCOUNT_ID at deploy time so neither the preview account
+  // (<CLOUDFLARE_ACCOUNT_ID>, writable) nor the production account
+  // (<CLOUDFLARE_ACCOUNT_ID>, READ-ONLY for the pipeline) is pinned in code.
+
+  // Disable Cloudflare invocation logging so request bodies are never captured by the
+  // platform. The Worker code additionally never reads the request body for logging.
+  // There is intentionally NO Logpush configuration. (Acceptance criterion: request-body
+  // logging is explicitly disabled, verified by test/config-no-logging.test.ts.)
+  "observability": {
+    "enabled": false
+  },
+
+  // Single Durable Object class holds all three rate-limit windows (per-IP minute + day,
+  // global per-second). SQLite-backed: free-tier eligible and deterministic under the
+  // vitest-pool-workers harness.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiterDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RateLimiterDO"]
+    }
+  ],
+
+  "vars": {
+    // Origin the Worker forwards sanitized requests to. The operator overrides this per
+    // environment at deploy time (preview / production nginx ingress).
+    "ORIGIN_URL": "https://detect-origin.samsa.ai",
+    // Turnstile widget sitekey (public). Placeholder; operator sets the real value.
+    "TURNSTILE_SITEKEY": "0x0000000000000000000000",
+    // Cloudflare bot score (1-99, lower = more bot-like) at or below which traffic is
+    // "suspicious". Only consulted when request.cf.botManagement.score is present, which
+    // requires Bot Management / Super Bot Fight on the zone (see OPS-TODO).
+    "BOT_SCORE_SUSPICION_THRESHOLD": "30",
+    // When "true", suspicious traffic without a valid Turnstile token is challenged (403).
+    // Set "false" to rely on Bot Fight + rate limits alone and skip the challenge path.
+    "SUSPICION_REQUIRE_TURNSTILE": "true",
+    "ENVIRONMENT": "preview"
+  },
+
+  // Secrets (NOT committed; set via `wrangler secret put` at deploy — see OPS-TODO):
+  //   TURNSTILE_SECRET     - Turnstile siteverify secret.
+  //   RATE_LIMIT_HMAC_KEY  - high-entropy salt for the per-IP Durable Object pseudonym.
+
+  // Routes: empty by default so a non-deploy context cannot claim the production hostnames.
+  // At deploy the operator replaces this with the real patterns (also documented in
+  // README OPS-TODO #5), e.g.:
+  //   { "pattern": "detect.samsa.ai/*", "zone_name": "samsa.ai" },
+  //   { "pattern": "preview-detect.samsa.ai/*", "zone_name": "samsa.ai" }
+  "routes": []
+}

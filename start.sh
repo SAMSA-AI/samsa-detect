@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch script for daku-detect.
+# Launch script for samsa-detect.
 #
 # No-PII rule (Code Measure 2.1): gunicorn/uvicorn access logging is disabled
 # because the access log records the client IP, which this public detection

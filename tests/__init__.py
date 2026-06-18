@@ -1,1 +1,1 @@
-"""Tests for daku-detect."""
+"""Tests for samsa-detect."""

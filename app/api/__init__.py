@@ -1,1 +1,1 @@
-"""API package for daku-detect."""
+"""API package for samsa-detect."""

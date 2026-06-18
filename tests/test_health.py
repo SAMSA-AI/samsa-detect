@@ -1,4 +1,4 @@
-"""Tests for the daku-detect health endpoints and the no-PII logging guarantee."""
+"""Tests for the samsa-detect health endpoints and the no-PII logging guarantee."""
 
 import logging
 
@@ -12,7 +12,7 @@ def test_detect_health_returns_minimal_payload(client: TestClient) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "healthy"
-    assert body["service"] == "daku-detect"
+    assert body["service"] == "samsa-detect"
     assert body["version"]
     assert body["timestamp"]
 

@@ -1,6 +1,6 @@
 """Unit tests for the watermark decoder adapters' graceful degradation.
 
-In the Phase-1 daku-detect image none of the heavy backends (onnxruntime+trustmark,
+In the Phase-1 samsa-detect image none of the heavy backends (onnxruntime+trustmark,
 torch+videoseal, opencv) are installed, so every adapter must report unavailable
 WITHOUT raising. This is the lean-on-C2PA degradation contract.
 """

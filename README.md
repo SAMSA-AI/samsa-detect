@@ -2,12 +2,13 @@
   PUBLIC-DISTRIBUTION README for the open-source samsa-detect repository
   (SAMSA-AI/samsa-detect, EUPL-1.2).
 
-  This file is the README of the PUBLIC repo, NOT of the in-monorepo sibling
-  package. The monorepo developer README stays at `daku-detect/README.md` (the
-  in-monorepo package directory keeps its internal `daku-detect/` name). The
-  initial publish hook (`scripts/publish_daku_detect.sh`, SAM-164 / E5.6) copies
-  this file to `README.md` at the root of the published tree, so contributors who
-  clone SAMSA-AI/samsa-detect see this content. Keep both READMEs coherent.
+  This is the source of the PUBLIC repo's README: the publish hook copies it to
+  `README.md` at the root of the published tree, so contributors who clone
+  SAMSA-AI/samsa-detect see this content. Author it for a STANDALONE samsa-detect
+  reader — do not reference Samsa-internal monorepo paths or layout here. Note the
+  publish hook also rewrites the internal package token to its public `samsa-detect`
+  name throughout the exported tree (including this file), so always write the
+  public-facing name as `samsa-detect` here.
 -->
 
 # samsa-detect
@@ -67,18 +68,15 @@ For additional independent C2PA verification, results also link out to
 - **`app/`** — the FastAPI detection service. C2PA verify is a hard dependency; the
   watermark decoders are optional and report "unavailable" when their backends or
   pinned model artefacts are not present in the image.
-- **`k8s/daku-detect/`** — Kubernetes manifests (kustomize base + preview/production
+- **`k8s/samsa-detect/`** — Kubernetes manifests (kustomize base + preview/production
   overlays) with cert-manager TLS.
-- **`infra/cloudflare/daku-detect-edge/`** — the Cloudflare Worker that fronts the
+- **`infra/cloudflare/samsa-detect-edge/`** — the Cloudflare Worker that fronts the
   API (rate limiting, Turnstile, DDoS protection, request-body-logging disabled).
-- **`infra/cloudflare/daku-detect-web/`** — the static Nuxt 3 web UI (no SSR),
+- **`infra/cloudflare/samsa-detect-web/`** — the static Nuxt 3 web UI (no SSR),
   deployed as Cloudflare Pages.
 
-> Note on paths: in this public repo the four directories above sit at the repo
-> root. Inside the Samsa monorepo they live under `daku-detect/`, `daku/k8s/`, and
-> `daku/infra/cloudflare/` (the in-monorepo package keeps its internal
-> `daku-detect/` name — "daku" is the private backend name); the publish hook
-> rewrites the layout when it exports the subtree.
+> Note on layout: the four directories above sit at this repository's root — the
+> FastAPI detector at the top level, with `k8s/` and `infra/cloudflare/` alongside it.
 
 ## Run locally
 
@@ -106,25 +104,26 @@ repository — they are provided at deploy time as Kubernetes secrets** (see
 samsa-detect deploys as config-as-code; the live provisioning steps are operator
 actions documented alongside the manifests.
 
-1. **Kubernetes API** (`k8s/daku-detect/`): a dedicated namespace in an EU region,
+1. **Kubernetes API** (`k8s/samsa-detect/`): a dedicated namespace in an EU region,
    a Deployment + Service + Ingress, and a cert-manager `Certificate` issued by a
    Let's Encrypt `ClusterIssuer` for the detection host. Render the manifests with
-   `kubectl kustomize k8s/daku-detect/overlays/production` (or `overlays/preview`) and
+   `kubectl kustomize k8s/samsa-detect/overlays/production` (or `overlays/preview`) and
    adapt them to your own cluster: provide your own `ClusterIssuer`, image pull secret,
    container image, DNS records, and (if you use GitOps) your own ArgoCD/Flux
    Application. The kustomize base + overlays are the reusable, environment-agnostic
    parts; cluster-specific wiring is left to the operator.
-2. **Cloudflare Worker** (`infra/cloudflare/daku-detect-edge/`): fronts the origin
+2. **Cloudflare Worker** (`infra/cloudflare/samsa-detect-edge/`): fronts the origin
    for rate limiting (30 req/IP/min, 1000/IP/day, 100 req/s global), Turnstile
    challenges for suspicious traffic, and DDoS protection, with request-body logging
    disabled. Deploy with `wrangler deploy`; see that package's `README.md` OPS-TODO.
-3. **Cloudflare Pages** (`infra/cloudflare/daku-detect-web/`): the static Nuxt UI.
+3. **Cloudflare Pages** (`infra/cloudflare/samsa-detect-web/`): the static Nuxt UI.
    Build the static output and publish to Pages; the UI calls the Worker-fronted
    API. WCAG 2.1 AA, drag-and-drop upload, plain-language per-technique result card,
    and an explicit "we do not retain your upload" privacy notice.
 
-Each subdirectory carries its own `README.md` with the exact, environment-specific
-operator steps (DNS, secrets, TLS, routes). Nothing in this repo provisions live
+The two Cloudflare packages each carry their own `README.md` with the exact,
+environment-specific operator steps (DNS, secrets, routes); the Kubernetes deploy is
+covered by the Deployment section above. Nothing in this repo provisions live
 infrastructure or holds any credential.
 
 ## No-private-key constraint
@@ -198,7 +197,7 @@ Contributions are welcome under the EUPL-1.2 (see [Licence](#licence)).
 
 ## Licence
 
-Licensed under the EUPL-1.2. See [LICENSE](./LICENSE). Copyright © Samsa AI.
+Licensed under the EUPL-1.2. See [LICENSE](./LICENSE). Copyright © Samsa Labs Inc.
 
 The EUPL-1.2 is a copyleft licence approved by the European Commission and listed by
 the OSI; its appendix lists the licences it is compatible with (GPL, AGPL, LGPL, MPL,

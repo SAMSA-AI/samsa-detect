@@ -12,7 +12,7 @@ compatibility. Only the coarse bucket is ever persisted -- never the raw country
 never the client IP, never the User-Agent (the hard no-PII rule, Code Measure 2.1).
 
 The EU/EEA membership set is defined here (and mirrored at the edge in
-``infra/cloudflare/daku-detect-edge/src/region.ts``; keep the two in sync).
+``infra/cloudflare/samsa-detect-edge/src/region.ts``; keep the two in sync).
 """
 
 from __future__ import annotations

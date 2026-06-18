@@ -1,4 +1,4 @@
-"""Top-level API router for daku-detect.
+"""Top-level API router for samsa-detect.
 
 Public detection endpoints live under /v1/public/detect. The scaffold ships only
 the health endpoint; the detection endpoint (POST /v1/public/detect) is added by

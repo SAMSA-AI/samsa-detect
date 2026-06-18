@@ -7,7 +7,7 @@ but the top-level ``detected`` verdict is driven by C2PA verify.
 
 Graceful degradation (the core Phase-1 behaviour):
   * Each adapter lazily imports its heavy backend (onnxruntime+trustmark / torch+
-    videoseal / opencv). daku-detect deliberately does NOT ship those deps or the model
+    videoseal / opencv). samsa-detect deliberately does NOT ship those deps or the model
     artefacts, so in the Phase-1 deployment ALL FOUR adapters report ``available=False``
     and the endpoint leans entirely on C2PA. The adapter seam is the integration point
     for when the decoder libraries are added to the detect image (OPS-TODO / follow-up).
@@ -97,7 +97,7 @@ def _run_adapter(technique: str, backend: Callable[[], WatermarkOutcome]) -> Wat
 
 # --- The four decoders ------------------------------------------------------------
 #
-# Phase 1: daku-detect ships none of the heavy backends, so each lazy import raises
+# Phase 1: samsa-detect ships none of the heavy backends, so each lazy import raises
 # ImportError and the adapter degrades to "unavailable". The decode bodies below are
 # the integration seams: when ops adds the libraries + artefacts to the detect image,
 # the real decode wiring (mirroring daku-main's app/services/compliance/watermarking

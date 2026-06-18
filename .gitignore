@@ -1,4 +1,4 @@
-# Public samsa-detect repository .gitignore (assembled by scripts/publish_daku_detect.sh).
+# Public samsa-detect repository .gitignore.
 
 # dev-CA generated key material + intermediates (NEVER commit private keys)
 scripts/dev-ca/out/
