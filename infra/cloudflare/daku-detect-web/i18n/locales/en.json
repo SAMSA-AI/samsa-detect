@@ -1,0 +1,123 @@
+{
+  "site": {
+    "title": "Samsa AI content verification",
+    "tagline": "Check whether an image or video carries Samsa AI provenance.",
+    "skipToContent": "Skip to main content"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "de": "German"
+  },
+  "upload": {
+    "heading": "Verify a file",
+    "dropzoneLabel": "Drag and drop an image or video here, or choose a file",
+    "dropzoneActive": "Release to upload the file",
+    "chooseFile": "Choose a file",
+    "constraints": "Images or videos up to 50 MB (JPEG, PNG, WebP, GIF, MP4, MOV, WebM).",
+    "fileSelected": "A file is selected and ready to verify.",
+    "verifyAgain": "Verify another file"
+  },
+  "privacy": {
+    "heading": "Your privacy",
+    "notice": "We do not retain your upload. Verification is performed in memory and discarded."
+  },
+  "status": {
+    "uploading": "Verifying your file…",
+    "resultReady": "Verification result is ready."
+  },
+  "result": {
+    "heading": "Verification result",
+    "requestId": "Reference: {id}",
+    "respondedAt": "Checked at {time}",
+    "samsa_signed": {
+      "title": "Signed by Samsa",
+      "explanation": "This file carries a valid Samsa Content Credential (C2PA). The cryptographic provenance was verified against the Samsa signing certificate, so we can confirm it was produced by Samsa AI."
+    },
+    "samsa_watermark": {
+      "title": "Samsa watermark detected",
+      "explanation": "We did not find a Content Credential (it may have been stripped), but a Samsa watermark was detected in the file. The watermark is a supporting signal that indicates Samsa AI provenance."
+    },
+    "non_samsa_tampered": {
+      "title": "Content Credential present but invalid",
+      "explanation": "This file carries a Content Credential, but its signature could not be validated (the file may have been altered after signing). We cannot confirm Samsa provenance."
+    },
+    "non_samsa_other": {
+      "title": "Signed, but not by Samsa",
+      "explanation": "This file carries a valid Content Credential from a different signer. It was not produced by Samsa AI."
+    },
+    "unknown": {
+      "title": "No Samsa provenance found",
+      "explanation": "We found neither a Samsa Content Credential nor a Samsa watermark. This does not mean the file is not AI-generated, only that it carries no Samsa mark we can detect."
+    }
+  },
+  "techniques": {
+    "heading": "How we checked",
+    "metadata": {
+      "label": "Content Credential (C2PA)",
+      "role": "Authoritative provenance check",
+      "result": {
+        "samsa": "A valid Samsa Content Credential was found.",
+        "non_samsa": "A Content Credential from another signer was found.",
+        "absent": "No Content Credential was found.",
+        "tampered": "A Content Credential was found but could not be validated."
+      }
+    },
+    "watermark": {
+      "label": "Watermark",
+      "role": "Supporting signal (corroboration only)",
+      "result": {
+        "samsa": "A Samsa watermark was detected.",
+        "absent": "No Samsa watermark was detected.",
+        "low_confidence": "A possible watermark was detected, but with low confidence."
+      }
+    },
+    "confidence": {
+      "label": "Confidence",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "vendorId": "Vendor ID: {id}"
+  },
+  "manifest": {
+    "heading": "Content Credential details",
+    "claimGenerator": "Produced by",
+    "digitalSourceType": "Source type",
+    "upstreamProvider": "Model provider",
+    "upstreamModel": "Model",
+    "timestamp": "Signed at",
+    "assertions": "Recorded actions"
+  },
+  "external": {
+    "heading": "Verify independently",
+    "description": "You can also inspect the Content Credentials of this file with the Content Authenticity Initiative's public verifier.",
+    "linkText": "Open verify.contentauthenticity.org",
+    "newTabHint": "(opens in a new tab)"
+  },
+  "pdf": {
+    "linkText": "Download a signed copy of this result (PDF)",
+    "newTabHint": "(opens in a new tab)"
+  },
+  "errors": {
+    "heading": "Verification could not be completed",
+    "error_too_large": "That file is larger than the 50 MB limit. Please choose a smaller file.",
+    "error_unsupported": "That file type is not supported. Please upload an image or a video.",
+    "error_malformed": "The upload could not be read. Please try again.",
+    "error_rate_limited": "Too many requests right now. Please wait a moment and try again.",
+    "error_unavailable": "Verification is temporarily unavailable. Please try again shortly.",
+    "error_network": "We could not reach the verification service. Check your connection and try again.",
+    "error_generic": "Something went wrong during verification. Please try again.",
+    "retryAfter": "You can try again in about {seconds} seconds."
+  },
+  "challenge": {
+    "heading": "Additional verification needed",
+    "prompt": "Please complete the verification challenge below to continue. This helps us protect the service from automated abuse.",
+    "failed": "The verification challenge could not be completed. Please try the challenge again.",
+    "loading": "Loading the verification challenge…"
+  },
+  "footer": {
+    "about": "This service is provided by Samsa AI to support content-provenance transparency under the EU AI Act.",
+    "noRetention": "Uploads are never stored."
+  }
+}

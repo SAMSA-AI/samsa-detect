@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: daku-detect-config
+data:
+  ENVIRONMENT: "preview"
+  HOST: "0.0.0.0"
+  PORT: "8080"
+  LOG_LEVEL: "DEBUG"
+  GUNICORN_LOG_LEVEL: "debug"
+  # No-PII Sentry posture as deploy-time config (SAM-163 / E5.5). The app reads
+  # SENTRY_TRACES_SAMPLE_RATE live; send_default_pii is additionally hard-clamped to
+  # False in app/sentry_config.py, so SENTRY_SEND_DEFAULT_PII can only pin the False
+  # posture, never flip PII on. The DSN (DAKU_DETECT_SENTRY_DSN) is provisioned into
+  # the per-namespace secret, not here (see ../../README.md OPS-TODO).
+  SENTRY_SEND_DEFAULT_PII: "false"
+  SENTRY_TRACES_SAMPLE_RATE: "0.1"
+  # OpenTelemetry is intentionally NOT wired yet. To enable, uncomment the line
+  # below (the FQDN targets daku-main's preview collector) AND add a committed
+  # NetworkPolicy ingress allowance for the daku-detect-preview namespace on the
+  # collector side, or deploy a dedicated collector in this namespace.
+  # See ../../README.md. Enabling this is PII-safe: the app strips client IP /
+  # User-Agent / URL query from spans before export (app/otel.py).
+  # OPENTELEMETRY_ENDPOINT: "http://preview-otel-collector.preview.svc.cluster.local:4318"

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: daku-detect
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: preview-daku-detect
+  template:
+    metadata:
+      labels:
+        app: preview-daku-detect
+    spec:
+      containers:
+        - name: daku-detect
+          envFrom:
+            - configMapRef:
+                name: daku-detect-config
+            - secretRef:
+                name: preview-daku-detect-secrets
+                optional: true
+          env:
+            - name: ENVIRONMENT
+              value: "preview"

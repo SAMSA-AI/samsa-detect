@@ -1,0 +1,123 @@
+{
+  "site": {
+    "title": "Samsa KI-Inhaltsprüfung",
+    "tagline": "Prüfe, ob ein Bild oder Video eine Samsa-KI-Herkunft trägt.",
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "language": {
+    "label": "Sprache",
+    "en": "Englisch",
+    "de": "Deutsch"
+  },
+  "upload": {
+    "heading": "Eine Datei prüfen",
+    "dropzoneLabel": "Zieh ein Bild oder Video hierher oder wähle eine Datei aus",
+    "dropzoneActive": "Loslassen, um die Datei hochzuladen",
+    "chooseFile": "Datei auswählen",
+    "constraints": "Bilder oder Videos bis 50 MB (JPEG, PNG, WebP, GIF, MP4, MOV, WebM).",
+    "fileSelected": "Eine Datei ist ausgewählt und bereit zur Prüfung.",
+    "verifyAgain": "Weitere Datei prüfen"
+  },
+  "privacy": {
+    "heading": "Dein Datenschutz",
+    "notice": "Wir speichern deinen Upload nicht. Die Verifizierung erfolgt im Arbeitsspeicher und wird danach verworfen."
+  },
+  "status": {
+    "uploading": "Deine Datei wird geprüft…",
+    "resultReady": "Das Prüfergebnis liegt vor."
+  },
+  "result": {
+    "heading": "Prüfergebnis",
+    "requestId": "Referenz: {id}",
+    "respondedAt": "Geprüft um {time}",
+    "samsa_signed": {
+      "title": "Von Samsa signiert",
+      "explanation": "Diese Datei trägt ein gültiges Samsa Content Credential (C2PA). Die kryptografische Herkunft wurde gegen das Samsa-Signaturzertifikat verifiziert, daher können wir bestätigen, dass sie von Samsa KI erstellt wurde."
+    },
+    "samsa_watermark": {
+      "title": "Samsa-Wasserzeichen erkannt",
+      "explanation": "Wir haben kein Content Credential gefunden (es wurde möglicherweise entfernt), aber in der Datei wurde ein Samsa-Wasserzeichen erkannt. Das Wasserzeichen ist ein unterstützendes Signal, das auf eine Samsa-KI-Herkunft hinweist."
+    },
+    "non_samsa_tampered": {
+      "title": "Content Credential vorhanden, aber ungültig",
+      "explanation": "Diese Datei trägt ein Content Credential, dessen Signatur sich aber nicht überprüfen liess (die Datei wurde nach dem Signieren möglicherweise verändert). Wir können keine Samsa-Herkunft bestätigen."
+    },
+    "non_samsa_other": {
+      "title": "Signiert, aber nicht von Samsa",
+      "explanation": "Diese Datei trägt ein gültiges Content Credential einer anderen signierenden Stelle und wurde nicht von Samsa KI erstellt."
+    },
+    "unknown": {
+      "title": "Keine Samsa-Herkunft gefunden",
+      "explanation": "Wir haben weder ein Samsa Content Credential noch ein Samsa-Wasserzeichen gefunden. Das bedeutet nicht, dass die Datei nicht KI-generiert ist, sondern nur, dass sie kein für uns erkennbares Samsa-Kennzeichen trägt."
+    }
+  },
+  "techniques": {
+    "heading": "So haben wir geprüft",
+    "metadata": {
+      "label": "Content Credential (C2PA)",
+      "role": "Massgebliche Herkunftsprüfung",
+      "result": {
+        "samsa": "Ein gültiges Samsa Content Credential wurde gefunden.",
+        "non_samsa": "Ein Content Credential einer anderen signierenden Stelle wurde gefunden.",
+        "absent": "Es wurde kein Content Credential gefunden.",
+        "tampered": "Ein Content Credential wurde gefunden, konnte aber nicht überprüft werden."
+      }
+    },
+    "watermark": {
+      "label": "Wasserzeichen",
+      "role": "Unterstützendes Signal (nur zur Bestätigung)",
+      "result": {
+        "samsa": "Ein Samsa-Wasserzeichen wurde erkannt.",
+        "absent": "Es wurde kein Samsa-Wasserzeichen erkannt.",
+        "low_confidence": "Ein mögliches Wasserzeichen wurde erkannt, aber mit geringer Sicherheit."
+      }
+    },
+    "confidence": {
+      "label": "Sicherheit",
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Gering"
+    },
+    "vendorId": "Anbieter-ID: {id}"
+  },
+  "manifest": {
+    "heading": "Details zum Content Credential",
+    "claimGenerator": "Erstellt von",
+    "digitalSourceType": "Quellentyp",
+    "upstreamProvider": "Modellanbieter",
+    "upstreamModel": "Modell",
+    "timestamp": "Signiert am",
+    "assertions": "Erfasste Aktionen"
+  },
+  "external": {
+    "heading": "Unabhängig prüfen",
+    "description": "Du kannst die Content Credentials dieser Datei auch mit dem öffentlichen Prüfwerkzeug der Content Authenticity Initiative untersuchen.",
+    "linkText": "verify.contentauthenticity.org öffnen",
+    "newTabHint": "(öffnet in einem neuen Tab)"
+  },
+  "pdf": {
+    "linkText": "Eine signierte Kopie dieses Ergebnisses herunterladen (PDF)",
+    "newTabHint": "(öffnet in einem neuen Tab)"
+  },
+  "errors": {
+    "heading": "Die Prüfung konnte nicht abgeschlossen werden",
+    "error_too_large": "Diese Datei ist grösser als das Limit von 50 MB. Bitte wähle eine kleinere Datei.",
+    "error_unsupported": "Dieser Dateityp wird nicht unterstützt. Bitte lade ein Bild oder ein Video hoch.",
+    "error_malformed": "Der Upload konnte nicht gelesen werden. Bitte versuch es erneut.",
+    "error_rate_limited": "Im Moment gibt es zu viele Anfragen. Bitte warte einen Augenblick und versuch es erneut.",
+    "error_unavailable": "Die Prüfung ist vorübergehend nicht verfügbar. Bitte versuch es in Kürze erneut.",
+    "error_network": "Wir konnten den Prüfdienst nicht erreichen. Prüfe deine Verbindung und versuch es erneut.",
+    "error_generic": "Bei der Prüfung ist etwas schiefgelaufen. Bitte versuch es erneut.",
+    "retryAfter": "Du kannst es in etwa {seconds} Sekunden erneut versuchen."
+  },
+  "challenge": {
+    "heading": "Zusätzliche Überprüfung nötig",
+    "prompt": "Bitte schliesse die Überprüfung unten ab, um fortzufahren. Das hilft uns, den Dienst vor automatisiertem Missbrauch zu schützen.",
+    "failed": "Die Überprüfung konnte nicht abgeschlossen werden. Bitte versuch die Überprüfung erneut.",
+    "loading": "Die Überprüfung wird geladen…"
+  },
+  "footer": {
+    "about": "Dieser Dienst wird von Samsa KI bereitgestellt, um die Transparenz der Inhaltsherkunft im Rahmen des EU AI Act zu unterstützen.",
+    "noRetention": "Uploads werden niemals gespeichert."
+  }
+}

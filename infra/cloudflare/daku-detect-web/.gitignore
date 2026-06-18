@@ -1,0 +1,14 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+# `dist` (no trailing slash) so the Cloudflare-Pages `dist` symlink that `nuxt generate`
+# leaves pointing at .output/public is ignored too — a trailing-slash pattern matches only
+# a real directory, not the symlink, and would let it slip into a commit.
+dist
+.wrangler/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store

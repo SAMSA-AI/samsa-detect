@@ -1,0 +1,71 @@
+[project]
+name = "daku-detect"
+version = "0.1.0"
+description = "Samsa public AI-content detection API (EU AI Act Article 50, Code Measure 2.1)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn[standard]>=0.34.0,<0.35.0",
+    "gunicorn>=23.0.0,<24.0.0",
+    "structlog>=25.1.0,<26.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.7.0,<3.0.0",
+    "ujson>=5.10.0,<6.0.0",
+    "asgi-correlation-id>=4.3.0,<5.0.0",
+    "sentry-sdk[fastapi]>=2.20.0,<3.0.0",
+    # In-memory multipart parsing for POST /v1/public/detect (no UploadFile/disk spool).
+    "python-multipart>=0.0.20,<0.1.0",
+    # C2PA manifest verify -- the AUTHORITATIVE detection signal (E5.2). Pinned to match
+    # daku-main; a HARD runtime dependency (the verifier import is module-level).
+    "c2pa-python==0.32.12",
+    # Signed-PDF result endpoint (E5.7 / SAM-165): generate the no-PII detection-result PDF.
+    "fpdf2>=2.8.0,<3.0.0",
+    # Direct dependency now that we import it for the PAdES-style PKCS#7/CMS detached PDF
+    # signature (E5.7). It was already present transitively (via c2pa-python / supabase); pinning
+    # it directly avoids relying on a transitive. The signing cert is the SAME dev-CA EC P-256
+    # (ES256) identity the C2PA path uses.
+    "cryptography>=42.0.0,<50.0.0",
+    # Service-role Supabase client for the no-PII detection-request audit row. Pinned to
+    # match daku-main. The write is best-effort and a no-op when SUPABASE_* are unset.
+    "supabase>=2.15.1,<3.0.0",
+    # OpenTelemetry (instrumentation only activates when an endpoint is configured).
+    "opentelemetry-sdk>=1.30.0,<2.0.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.30.0,<2.0.0",
+    "opentelemetry-instrumentation-fastapi>=0.51b0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+    "httpx>=0.28.0,<0.29.0",
+    "ruff>=0.11.0,<0.12.0",
+    # Test-only: synthesize JPEG fixtures and sign them via c2pa-python for the
+    # C2PA-authoritative verdict tests. NOT a runtime dependency of the service.
+    "pillow>=10.4.0,<12.0.0",
+    # Test-only: parse the generated/signed result PDF (text extraction for the no-PII
+    # assertion + parseability check after the incremental-update signature). fpdf2 renders
+    # but does not read; pypdf does. NOT a runtime dependency of the service (E5.7 / SAM-165).
+    "pypdf>=5.0.0,<6.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+pythonpath = ["."]
+# This file makes daku-detect/ pytest's rootdir, so test/config discovery does not
+# walk up into daku-main's root conftest (whose sibling `app` package would collide
+# with daku-detect's `app`). Always run the suite from this directory. To be fully
+# explicit you may also pass `--confcutdir=.` on the command line.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "S", "C4", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # asserts are expected in tests

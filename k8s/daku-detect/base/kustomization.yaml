@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Namespace is intentionally NOT declared here. Each overlay carries its own
+# namespace.yaml so production and preview land in distinct namespaces
+# (daku-detect / daku-detect-preview), keeping the two environments fully isolated.
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - certificate.yaml

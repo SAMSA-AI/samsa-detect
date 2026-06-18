@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: daku-detect-preview
+
+namePrefix: preview-
+
+resources:
+  - ../../base
+  - namespace.yaml
+  - configmap.yaml
+
+images:
+  - name: registry.digitalocean.com/samsa-ai/daku-detect
+    newName: registry.digitalocean.com/samsa-ai/daku-detect-preview
+    newTag: latest
+
+patches:
+  - path: deployment-patch.yaml
+  - path: service-patch.yaml
+  - path: ingress-patch.yaml
+  - path: certificate-patch.yaml
+  # Align the soft podAntiAffinity selector with the env-specific pod label.
+  - target:
+      kind: Deployment
+      name: daku-detect
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/affinity/podAntiAffinity/preferredDuringSchedulingIgnoredDuringExecution/0/podAffinityTerm/labelSelector/matchExpressions/0/values/0
+        value: preview-daku-detect

@@ -1,0 +1,33 @@
+# Public samsa-detect repository .gitignore (assembled by scripts/publish_daku_detect.sh).
+
+# dev-CA generated key material + intermediates (NEVER commit private keys)
+scripts/dev-ca/out/
+scripts/dev-ca/**/*.key
+scripts/dev-ca/**/*.srl
+scripts/dev-ca/**/*.csr
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / build output
+node_modules/
+.nuxt/
+.output/
+dist/
+coverage/
+*.log
+.DS_Store

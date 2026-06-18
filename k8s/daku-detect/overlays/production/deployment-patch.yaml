@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: daku-detect
+spec:
+  replicas: 2
+  # Patch the Deployment selector to the env-specific label. Must match the pod
+  # template label below (a Deployment is invalid otherwise) and the Service
+  # selector (service-patch.yaml).
+  selector:
+    matchLabels:
+      app: prod-daku-detect
+  template:
+    metadata:
+      labels:
+        app: prod-daku-detect
+    spec:
+      containers:
+        - name: daku-detect
+          envFrom:
+            - configMapRef:
+                name: daku-detect-config
+            # Optional so the pod starts before ops provisions the secret. Carries
+            # SENTRY_DSN (and any future daku-detect secrets); the app's Sentry init
+            # is gated on SENTRY_DSN and stays a no-op until it is present.
+            - secretRef:
+                name: prod-daku-detect-secrets
+                optional: true
+          env:
+            - name: ENVIRONMENT
+              value: "production"
